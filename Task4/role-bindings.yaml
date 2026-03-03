@@ -1,0 +1,39 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: devops-binding
+  namespace: propdevelopment
+subjects:
+- kind: ServiceAccount
+  name: devops-specialist
+  namespace: propdevelopment
+roleRef:
+  kind: Role
+  name: devops
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: business-binding
+subjects:
+- kind: ServiceAccount
+  name: business
+  namespace: propdevelopment
+roleRef:
+  kind: ClusterRole
+  name: business
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: security-binding
+subjects:
+- kind: ServiceAccount
+  name: security-specialist
+  namespace: propdevelopment
+roleRef:
+  kind: ClusterRole
+  name: security-admin
+  apiGroup: rbac.authorization.k8s.io
